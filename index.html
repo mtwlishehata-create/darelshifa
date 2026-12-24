@@ -9,6 +9,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
+  <!-- Meta Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1080767978316386');
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent', {
+      content_name: 'جهاز قياس السكر ياسي',
+      currency: 'EGP',
+      value: 399
+    });
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1080767978316386&ev=PageView&noscript=1" />
+  </noscript>
+
   <!-- TikTok Pixel -->
   <script>
     !function (w, d, t) {
@@ -33,23 +56,14 @@
       --success: #15803d;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Cairo', sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
     }
-
     .top-bar {
       background: linear-gradient(90deg, var(--primary-dark), var(--primary));
       color: #fff;
@@ -59,13 +73,7 @@
       font-weight: 700;
       letter-spacing: 0.3px;
     }
-
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
+    .container { max-width: 640px; margin: 0 auto; padding: 16px; }
     .card {
       background: var(--card);
       border-radius: 18px;
@@ -74,7 +82,6 @@
       margin-bottom: 18px;
       border: 1px solid #dbeafe;
     }
-
     .product-box {
       background: #f4f8fc;
       border: 1px solid #bfdbfe;
@@ -83,7 +90,6 @@
       text-align: center;
       margin-bottom: 16px;
     }
-
     .product-box img {
       width: 100%;
       max-width: 460px;
@@ -94,295 +100,74 @@
       display: block;
       margin-inline: auto;
     }
-
-    h1 {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 6px;
-      text-align: center;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    .hero-price {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-      line-height: 1.2;
-    }
-
-    .current-price {
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .current-price span {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
+    h1 { font-size: 28px; font-weight: 800; color: var(--navy); margin-bottom: 6px; text-align: center; }
+    .subtitle { text-align: center; color: var(--muted); font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+    .hero-price { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; line-height: 1.2; }
+    .current-price { font-size: 32px; font-weight: 800; color: var(--primary); }
+    .current-price span { font-size: 20px; font-weight: 700; color: var(--navy); }
     .old-price {
-      font-size: 22px;
-      font-weight: 700;
-      color: #94a3b8;
-      text-decoration: line-through;
-      text-decoration-thickness: 2.5px;
-      text-decoration-color: #dc2626;
+      font-size: 22px; font-weight: 700; color: #94a3b8;
+      text-decoration: line-through; text-decoration-thickness: 2.5px; text-decoration-color: #dc2626;
     }
-
     .save-badge {
-      background: #dcfce7;
-      color: #15803d;
-      border: 1px solid #86efac;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
+      background: #dcfce7; color: #15803d; border: 1px solid #86efac;
+      font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
     }
-
     .cta-jump {
-      display: block;
-      width: 100%;
-      text-align: center;
+      display: block; width: 100%; text-align: center;
       background: linear-gradient(135deg, var(--accent), var(--primary));
-      color: #fff;
-      text-decoration: none;
-      padding: 14px 16px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 17px;
-      box-shadow: 0 6px 16px rgba(11, 83, 148, 0.22);
+      color: #fff; text-decoration: none; padding: 14px 16px; border-radius: 12px;
+      font-weight: 800; font-size: 17px; box-shadow: 0 6px 16px rgba(11, 83, 148, 0.22);
       transition: transform 0.15s, background 0.2s;
     }
-
-    .cta-jump:hover {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      transform: translateY(-1px);
-    }
-
-    .trust-badges {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-
+    .cta-jump:hover { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); transform: translateY(-1px); }
+    .trust-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
     .trust-badge {
-      background: #eff6ff;
-      border: 1px solid #dbeafe;
-      color: var(--primary-dark);
-      border-radius: 10px;
-      padding: 9px 8px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
+      background: #eff6ff; border: 1px solid #dbeafe; color: var(--primary-dark);
+      border-radius: 10px; padding: 9px 8px; text-align: center; font-size: 12px; font-weight: 700;
     }
-
-    .why-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 14px;
-      text-align: right;
-    }
-
-    .why-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .why-item {
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-radius: 12px;
-      padding: 12px 14px;
-      text-align: right;
-    }
-
-    .why-item-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: #0c4a6e;
-      margin-bottom: 2px;
-    }
-
-    .why-item-desc {
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .form-title {
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 4px;
-      text-align: center;
-      color: var(--navy);
-    }
-
-    .form-note {
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      font-weight: 700;
-      font-size: 14px;
-      margin-bottom: 6px;
-      color: var(--navy);
-    }
-
+    .why-title { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 14px; text-align: right; }
+    .why-list { display: flex; flex-direction: column; gap: 10px; }
+    .why-item { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 12px 14px; text-align: right; }
+    .why-item-title { font-size: 16px; font-weight: 800; color: #0c4a6e; margin-bottom: 2px; }
+    .why-item-desc { font-size: 14px; color: var(--muted); font-weight: 600; }
+    .form-title { font-size: 20px; font-weight: 800; margin-bottom: 4px; text-align: center; color: var(--navy); }
+    .form-note { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; color: var(--navy); }
     input, select, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 15px;
-      background: #fff;
-      color: var(--text);
+      width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px;
+      font-family: 'Cairo', sans-serif; font-size: 15px; background: #fff; color: var(--text);
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
-    }
-
-    textarea {
-      min-height: 82px;
-      resize: vertical;
-    }
-
-    .summary-box {
-      background: #f4f8fc;
-      border: 1.5px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 0;
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .summary-row.total-row {
-      border-top: 1.5px dashed #93c5fd;
-      margin-top: 6px;
-      padding-top: 10px;
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
+    textarea { min-height: 82px; resize: vertical; }
+    .summary-box { background: #f4f8fc; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 15px; font-weight: 700; }
+    .summary-row.total-row { border-top: 1.5px dashed #93c5fd; margin-top: 6px; padding-top: 10px; font-size: 17px; font-weight: 800; color: var(--primary-dark); }
     .submit-btn {
-      width: 100%;
-      background: linear-gradient(135deg, var(--accent), var(--primary));
-      color: #fff;
-      border: none;
-      padding: 15px;
-      border-radius: 12px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 18px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(11, 83, 148, 0.22);
-      transition: transform 0.15s, background 0.2s;
+      width: 100%; background: linear-gradient(135deg, var(--accent), var(--primary)); color: #fff; border: none;
+      padding: 15px; border-radius: 12px; font-family: 'Cairo', sans-serif; font-size: 18px; font-weight: 800;
+      cursor: pointer; box-shadow: 0 6px 16px rgba(11, 83, 148, 0.22); transition: transform 0.15s, background 0.2s;
     }
-
-    .submit-btn:hover {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      transform: translateY(-1px);
-    }
-
-    .submit-btn:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .success-box {
-      display: none;
-      background: #f0fdf4;
-      border: 1.5px solid #86efac;
-      color: var(--success);
-      padding: 18px;
-      border-radius: 12px;
-      text-align: center;
-      margin-top: 16px;
-      font-weight: 700;
-    }
-
-    .redirect-note {
-      margin-top: 8px;
-      font-size: 13px;
-      color: #166534;
-      font-weight: 600;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      padding: 16px 10px 30px;
-    }
+    .submit-btn:hover { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+    .success-box { display: none; background: #f0fdf4; border: 1.5px solid #86efac; color: var(--success); padding: 18px; border-radius: 12px; text-align: center; margin-top: 16px; font-weight: 700; }
+    .redirect-note { margin-top: 8px; font-size: 13px; color: #166534; font-weight: 600; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 16px 10px 30px; }
 
     @media (max-width: 480px) {
-      .product-box img {
-        max-width: 100%;
-        max-height: 390px;
-      }
-
-      h1 {
-        font-size: 24px;
-      }
-
-      .current-price {
-        font-size: 28px;
-      }
-
-      .old-price {
-        font-size: 19px;
-      }
-
-      .trust-badges {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
+      .product-box img { max-width: 100%; max-height: 390px; }
+      h1 { font-size: 24px; }
+      .current-price { font-size: 28px; }
+      .old-price { font-size: 19px; }
+      .trust-badges { grid-template-columns: 1fr; gap: 8px; }
     }
   </style>
 </head>
 <body id="top">
 
-  <div class="top-bar">
-    dar elshifa
-  </div>
+  <div class="top-bar">dar elshifa</div>
 
   <div class="container">
     <div class="card">
@@ -416,26 +201,11 @@
     <div class="card">
       <h2 class="why-title">مكونات الجهاز</h2>
       <div class="why-list">
-        <div class="why-item">
-          <div class="why-item-title">🩺 الجهاز</div>
-          <div class="why-item-desc">جهاز قياس السكر ياسي بشاشة واضحة وسهلة القراءة.</div>
-        </div>
-        <div class="why-item">
-          <div class="why-item-title">🖊️ قلم</div>
-          <div class="why-item-desc">قلم وخز مريح لأخذ عينة الدم بسهولة وسرعة.</div>
-        </div>
-        <div class="why-item">
-          <div class="why-item-title">🔋 بطارية</div>
-          <div class="why-item-desc">بطارية تشغيل مرفقة لبدء الاستخدام مباشرة.</div>
-        </div>
-        <div class="why-item">
-          <div class="why-item-title">📦 علبة شرايط</div>
-          <div class="why-item-desc">علبة شرائط قياس مرفقة مع الجهاز.</div>
-        </div>
-        <div class="why-item">
-          <div class="why-item-title">💉 الشكاكات</div>
-          <div class="why-item-desc">مجموعة شكاكات مخصصة للاستخدام مع القلم.</div>
-        </div>
+        <div class="why-item"><div class="why-item-title">🩺 الجهاز</div><div class="why-item-desc">جهاز قياس السكر ياسي بشاشة واضحة وسهلة القراءة.</div></div>
+        <div class="why-item"><div class="why-item-title">🖊️ قلم</div><div class="why-item-desc">قلم وخز مريح لأخذ عينة الدم بسهولة وسرعة.</div></div>
+        <div class="why-item"><div class="why-item-title">🔋 بطارية</div><div class="why-item-desc">بطارية تشغيل مرفقة لبدء الاستخدام مباشرة.</div></div>
+        <div class="why-item"><div class="why-item-title">📦 علبة شرايط</div><div class="why-item-desc">علبة شرائط قياس مرفقة مع الجهاز.</div></div>
+        <div class="why-item"><div class="why-item-title">💉 الشكاكات</div><div class="why-item-desc">مجموعة شكاكات مخصصة للاستخدام مع القلم.</div></div>
       </div>
     </div>
 
@@ -496,7 +266,7 @@
         <div class="summary-box">
           <div class="summary-row">
             <span>سعر الجهاز:</span>
-            <span id="productPriceDisplay">499 جنيه</span>
+            <span id="productPriceDisplay">399 جنيه</span>
           </div>
           <div class="summary-row">
             <span>مصاريف الشحن:</span>
@@ -518,66 +288,44 @@
     </div>
   </div>
 
-  <footer>
-    جميع الحقوق محفوظة © 2026
-  </footer>
+  <footer>جميع الحقوق محفوظة © 2026</footer>
 
   <script>
     (function () {
       const TELEGRAM_BOT_TOKEN = "9282350279:AAGpnLWSTPoqqOz9-XQosfpgzRN2sIh3vD0";
       const TELEGRAM_CHAT_ID = "1145165395";
-      const PRODUCT_PRICE = 499;
+      const PRODUCT_PRICE = 399;
       const OLD_PRICE = 699;
       const SAVINGS_AMOUNT = OLD_PRICE - PRODUCT_PRICE;
 
       const SHIPPING_RATES = {
-        "القاهرة": 50,
-        "الجيزة": 50,
-        "الإسكندرية": 50,
-        "الإسماعيلية": 60,
-        "السويس": 60,
-        "بورسعيد": 60,
-        "الدقهلية": 60,
-        "القليوبية": 60,
-        "المنوفية": 60,
-        "الغربية": 60,
-        "البحيرة": 60,
-        "كفر الشيخ": 60,
-        "دمياط": 60,
-        "الشرقية": 60,
-        "بني سويف": 75,
-        "الفيوم": 75,
-        "المنيا": 75,
-        "أسيوط": 75,
-        "قنا": 75,
-        "الأقصر": 75,
-        "أسوان": 75,
-        "البحر الأحمر": 75,
-        "سوهاج": 75,
-        "مطروح": 120,
-        "الوادي الجديد": 120,
-        "جنوب سيناء": 120,
-        "شمال سيناء": 120
+        "القاهرة": 50, "الجيزة": 50, "الإسكندرية": 50,
+        "الإسماعيلية": 60, "السويس": 60, "بورسعيد": 60, "الدقهلية": 60, "القليوبية": 60,
+        "المنوفية": 60, "الغربية": 60, "البحيرة": 60, "كفر الشيخ": 60, "دمياط": 60, "الشرقية": 60,
+        "بني سويف": 75, "الفيوم": 75, "المنيا": 75, "أسيوط": 75, "قنا": 75, "الأقصر": 75,
+        "أسوان": 75, "البحر الأحمر": 75, "سوهاج": 75,
+        "مطروح": 120, "الوادي الجديد": 120, "جنوب سيناء": 120, "شمال سيناء": 120
       };
 
       const form = document.getElementById("leadOrderForm");
       const successBox = document.getElementById("successBox");
       const redirectNote = document.getElementById("redirectNote");
       const govSelect = document.getElementById("governorate");
+      const productPriceDisplay = document.getElementById("productPriceDisplay");
       const shippingDisplay = document.getElementById("shippingDisplay");
       const totalDisplay = document.getElementById("totalDisplay");
 
+      productPriceDisplay.textContent = PRODUCT_PRICE + " جنيه";
+
       function getShippingByGov(govName) {
         const cleanGov = (govName || "").trim();
-        if (Object.prototype.hasOwnProperty.call(SHIPPING_RATES, cleanGov)) {
-          return SHIPPING_RATES[cleanGov];
-        }
-        return null;
+        return Object.prototype.hasOwnProperty.call(SHIPPING_RATES, cleanGov)
+          ? SHIPPING_RATES[cleanGov]
+          : null;
       }
 
       function updateShippingUI() {
-        const selectedGov = govSelect.value;
-        const shipping = getShippingByGov(selectedGov);
+        const shipping = getShippingByGov(govSelect.value);
         if (typeof shipping === "number") {
           shippingDisplay.textContent = shipping + " جنيه";
           totalDisplay.textContent = (PRODUCT_PRICE + shipping) + " جنيه";
@@ -605,15 +353,11 @@
           `💰 الإجمالي النهائي: ${orderData.total} جنيه`;
 
         const postUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
-        const payload = JSON.stringify({
-          chat_id: TELEGRAM_CHAT_ID,
-          text: text
-        });
+        const payload = JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: text });
 
         try {
           if (navigator.sendBeacon) {
-            const blob = new Blob([payload], { type: "application/json" });
-            navigator.sendBeacon(postUrl, blob);
+            navigator.sendBeacon(postUrl, new Blob([payload], { type: "application/json" }));
           }
         } catch (e) {}
 
@@ -628,12 +372,8 @@
         } catch (e) {}
 
         try {
-          const getUrl =
-            `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage` +
-            `?chat_id=${encodeURIComponent(TELEGRAM_CHAT_ID)}` +
-            `&text=${encodeURIComponent(text)}`;
           const imgBeacon = new Image();
-          imgBeacon.src = getUrl;
+          imgBeacon.src = `${postUrl}?chat_id=${encodeURIComponent(TELEGRAM_CHAT_ID)}&text=${encodeURIComponent(text)}`;
         } catch (e) {}
       }
 
@@ -660,7 +400,6 @@
 
         const selectedGov = govSelect.value.trim();
         const shipping = getShippingByGov(selectedGov);
-
         if (typeof shipping !== "number") {
           govSelect.focus();
           return;
@@ -677,6 +416,16 @@
         };
 
         try {
+          if (typeof window.fbq !== "undefined") {
+            window.fbq("track", "Lead", {
+              content_name: "جهاز قياس السكر ياسي",
+              currency: "EGP",
+              value: total
+            });
+          }
+        } catch (err) {}
+
+        try {
           if (typeof window.ttq !== "undefined") {
             window.ttq.track("CompletePayment", {
               content_type: "product",
@@ -691,5 +440,7 @@
       });
     })();
   </script>
+</body>
+</html>
 </body>
 </html>
