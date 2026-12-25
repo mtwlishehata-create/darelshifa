@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Meta Pixel -->
+  <!-- Meta Pixel (DAR ELSHIFA Pixel - 797977720077678) -->
   <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -19,7 +19,7 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1080767978316386');
+    fbq('init', '797977720077678');
     fbq('track', 'PageView');
     fbq('track', 'ViewContent', {
       content_name: 'جهاز قياس السكر ياسي',
@@ -29,20 +29,8 @@
   </script>
   <noscript>
     <img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=1080767978316386&ev=PageView&noscript=1" />
+      src="https://www.facebook.com/tr?id=797977720077678&ev=PageView&noscript=1" />
   </noscript>
-
-  <!-- TikTok Pixel Code Start (darelshifa-landing) -->
-  <script>
-  !function (w, d, t) {
-    w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
-    ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
-
-    ttq.load('DCMP7DJC77U2RQ0NLEDG');
-    ttq.page();
-  }(window, document, 'ttq');
-  </script>
-  <!-- TikTok Pixel Code End -->
 
   <style>
     :root {
@@ -310,6 +298,7 @@
       };
 
       const form = document.getElementById("leadOrderForm");
+      const submitBtn = document.getElementById("submitBtn");
       const successBox = document.getElementById("successBox");
       const redirectNote = document.getElementById("redirectNote");
       const govSelect = document.getElementById("governorate");
@@ -372,11 +361,6 @@
             keepalive: true
           }).catch(function () {});
         } catch (e) {}
-
-        try {
-          const imgBeacon = new Image();
-          imgBeacon.src = `${postUrl}?chat_id=${encodeURIComponent(TELEGRAM_CHAT_ID)}&text=${encodeURIComponent(text)}`;
-        } catch (e) {}
       }
 
       function startCountdownAndReload() {
@@ -392,13 +376,21 @@
             redirectNote.textContent = `سيتم إعادة تحميل الصفحة خلال ${secondsLeft} ثوانٍ...`;
           } else {
             clearInterval(intervalId);
-            window.location.replace(window.location.href);
+            const cleanUrl = window.location.origin + window.location.pathname + "?ordered=" + Date.now();
+            try {
+              window.location.assign(cleanUrl);
+            } catch (e) {
+              window.location.reload();
+            }
           }
         }, 1000);
       }
 
+      let isSubmitting = false;
+
       form.addEventListener("submit", function (e) {
         e.preventDefault();
+        if (isSubmitting) return;
 
         const selectedGov = govSelect.value.trim();
         const shipping = getShippingByGov(selectedGov);
@@ -407,7 +399,11 @@
           return;
         }
 
+        isSubmitting = true;
+        submitBtn.disabled = true;
+
         const total = PRODUCT_PRICE + shipping;
+        const orderId = "DS-" + Date.now();
         const orderData = {
           fullName: document.getElementById("fullName").value.trim(),
           phone: document.getElementById("phone").value.trim(),
@@ -419,26 +415,11 @@
 
         try {
           if (typeof window.fbq !== "undefined") {
-            window.fbq("track", "Lead", {
+            window.fbq("track", "Purchase", {
               content_name: "جهاز قياس السكر ياسي",
               currency: "EGP",
               value: total
-            });
-          }
-        } catch (err) {}
-
-        try {
-          if (typeof window.ttq !== "undefined") {
-            window.ttq.track("SubmitForm", {
-              content_type: "product",
-              currency: "EGP",
-              value: total
-            });
-            window.ttq.track("CompletePayment", {
-              content_type: "product",
-              currency: "EGP",
-              value: total
-            });
+            }, { eventID: orderId });
           }
         } catch (err) {}
 
