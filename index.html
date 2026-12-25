@@ -273,7 +273,7 @@
 
       <div class="success-box" id="successBox">
         <div>تم استلام طلبك بنجاح! سنتواصل معك قريباً لتأكيد الشحن.</div>
-        <div class="redirect-note" id="redirectNote">سيتم إعادة تحميل الصفحة خلال 3 ثوانٍ...</div>
+        <div class="redirect-note" id="redirectNote">سيتم إعادة تجهيز النموذج خلال 3 ثوانٍ...</div>
       </div>
     </div>
   </div>
@@ -343,45 +343,44 @@
           `🚚 مصاريف الشحن: ${orderData.shipping} جنيه\n` +
           `💰 الإجمالي النهائي: ${orderData.total} جنيه`;
 
-        const postUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
-        const payload = JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: text });
+        const baseUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+        const params = new URLSearchParams({
+          chat_id: TELEGRAM_CHAT_ID,
+          text: text
+        });
 
-        try {
-          if (navigator.sendBeacon) {
-            navigator.sendBeacon(postUrl, new Blob([payload], { type: "application/json" }));
-          }
-        } catch (e) {}
+        const fetchPromise = fetch(baseUrl, {
+          method: "POST",
+          body: params
+        }).catch(function () {
+          return fetch(`${baseUrl}?${params.toString()}`, { mode: "no-cors" }).catch(function () {});
+        });
 
-        try {
-          fetch(postUrl, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: payload,
-            keepalive: true
-          }).catch(function () {});
-        } catch (e) {}
+        return Promise.race([
+          fetchPromise,
+          new Promise(function (resolve) { setTimeout(resolve, 2500); })
+        ]);
       }
 
-      function startCountdownAndReload() {
+      function resetFormAfterDelay() {
         form.style.display = "none";
         successBox.style.display = "block";
 
         let secondsLeft = 3;
-        redirectNote.textContent = `سيتم إعادة تحميل الصفحة خلال ${secondsLeft} ثوانٍ...`;
+        redirectNote.textContent = `سيتم إعادة تجهيز النموذج خلال ${secondsLeft} ثوانٍ...`;
 
         const intervalId = setInterval(function () {
           secondsLeft -= 1;
           if (secondsLeft > 0) {
-            redirectNote.textContent = `سيتم إعادة تحميل الصفحة خلال ${secondsLeft} ثوانٍ...`;
+            redirectNote.textContent = `سيتم إعادة تجهيز النموذج خلال ${secondsLeft} ثوانٍ...`;
           } else {
             clearInterval(intervalId);
-            const cleanUrl = window.location.origin + window.location.pathname + "?ordered=" + Date.now();
-            try {
-              window.location.assign(cleanUrl);
-            } catch (e) {
-              window.location.reload();
-            }
+            form.reset();
+            updateShippingUI();
+            successBox.style.display = "none";
+            form.style.display = "block";
+            submitBtn.disabled = false;
+            isSubmitting = false;
           }
         }, 1000);
       }
@@ -423,8 +422,9 @@
           }
         } catch (err) {}
 
-        sendOrderToTelegram(orderData);
-        startCountdownAndReload();
+        sendOrderToTelegram(orderData).finally(function () {
+          resetFormAfterDelay();
+        });
       });
     })();
   </script>
